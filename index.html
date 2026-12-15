@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>BizInsight Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>BizInsight</h2>
+
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+            </div>
+
+            <nav id="sidebarNav">
+                <a href="/">Dashboard</a>
+                <a href="#sales">Add Sales</a>
+                <a href="#expenses">Add Expenses</a>
+                <a href="#sales-history">Sales History</a>
+                <a href="#expense-history">Expense History</a>
+                <a href="#analytics">Analytics</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Business Dashboard -->
+            <h1>Business Dashboard</h1>
+            <p>Welcome to your business overview.</p>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Total Sales</h3>
+                    <h2>₹{{ "%.2f"|format(total_sales) }}</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Net Profit / Loss</h3>
+                    <h2>₹{{ "%.2f"|format(profit) }}</h2>
+                </div>
+
+            </div>
+
+            <!-- Add Sales -->
+            <h2 class="section-title" id="sales">Add New Sale</h2>
+
+            <form id="salesForm" action="/add-sale" method="POST" class="form-card">
+
+                <input type="text" name="product" placeholder="Product Name" required>
+
+                <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+
+                <input type="number" name="price" placeholder="Price per item" min="0.01" step="0.01" required>
+
+                <button type="submit">Add Sale</button>
+
+            </form>
+
+            <!-- Add Expenses -->
+            <h2 class="section-title" id="expenses">Add New Expense</h2>
+
+            <form id="expenseForm" action="/add-expense" method="POST" class="form-card">
+
+                <input type="text" name="name" placeholder="Expense Name" required>
+
+                <input type="number" name="amount" placeholder="Expense Amount" min="0.01" step="0.01" required>
+
+                <button type="submit">Add Expense</button>
+
+            </form>
+
+            <!-- Sales History -->
+            <h2 class="section-title" id="sales-history">Sales History</h2>
+
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+
+                {% for sale in sales %}
+                <tr>
+                    <td>{{ sale.product }}</td>
+                    <td>{{ sale.quantity }}</td>
+                    <td>₹{{ sale.price }}</td>
+                    <td>₹{{ sale.total }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <!-- Expense History -->
+            <h2 class="section-title" id="expense-history">Expense History</h2>
+
+            <table>
+                <tr>
+                    <th>Expense Name</th>
+                    <th>Amount</th>
+                </tr>
+
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.name }}</td>
+                    <td>₹{{ expense.amount }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <h2 class="section-title" id="analytics">Business Analytics</h2>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Highest Selling Product</h3>
+                    <h2>{{ highest_product }}</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Highest Expense</h3>
+                    <h2>{{ highest_expense }}</h2>
+                </div>
+
+            </div>
+            <h2 class="section-title">Monthly Performance</h2>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Monthly Sales</h3>
+                    <h2>₹{{ "%.2f"|format(monthly_sales) }}</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Monthly Expenses</h3>
+                    <h2>₹{{ "%.2f"|format(monthly_expenses) }}</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Monthly Profit</h3>
+                    <h2>₹{{ "%.2f"|format(monthly_profit) }}</h2>
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </div>
+    <div id="toast" class="toast">
+        Record added successfully!
+    </div>
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
