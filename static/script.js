@@ -93,3 +93,42 @@ document.querySelectorAll("#sidebarNav a").forEach(link => {
     });
 });
 
+const resetButton = document.getElementById("resetDemoBtn");
+
+if (resetButton) {
+    resetButton.addEventListener("click", async function () {
+
+        const confirmReset = confirm(
+            "Are you sure you want to clear all demo records?"
+        );
+
+        if (!confirmReset) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/reset-demo", {
+                method: "POST"
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                sessionStorage.removeItem("salesForm");
+                sessionStorage.removeItem("expenseForm");
+
+                alert("Demo reset successfully!");
+
+                window.location.reload();
+            } else {
+                alert("Unable to reset demo!");
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Something went wrong!");
+        }
+    });
+}
+
+
