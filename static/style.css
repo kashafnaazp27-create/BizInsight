@@ -216,3 +216,20 @@ th {
     visibility: visible;
     transform: translateY(0);
 }
+.reset-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.reset-btn {
+    background: #dc2626;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #b91c1c;
+}
