@@ -194,22 +194,7 @@ th {
     display: none;
 }
 
-@media (max-width: 768px) {
-    .menu-toggle {
-        display: block !important;
-        color: white;
-        background: transparent;
-        border: none;
-        font-size: 30px;
-        cursor: pointer;
-    }
 
-    .sidebar-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-}
 .toast {
     position: fixed;
     top: 20px;
