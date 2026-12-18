@@ -90,6 +90,8 @@ def add_expense():
         "amount": amount,
         "date": date.today().strftime("%Y-%m-%d")
     })
+
+    return jsonify({"success": True})
 @app.route("/reset-demo", methods=["POST"])
 def reset_demo():
     sales.clear()
